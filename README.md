@@ -419,6 +419,12 @@ scheduler.preempt()  # 暂停任务
 scheduler.resume()   # 恢复任务
 ```
 
+## 限制
+
+1. 使用python signal本身会带来额外开销，主要体现在延迟上，从而导致暂停恢复不够及时。解决方法是使用cpp实现对应的信号触发sleep/resume，参考：https://github.com/yzs981130/cudaw
+
+2. 只限制launch，所以已经launch的kernel无法暂停，只能等待跑完。解决方法是可以通过kernel实现中添加同步信号量解决。
+
 ## 📄 许可证
 
 本项目采用 MIT 许可证。
