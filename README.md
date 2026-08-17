@@ -1,3 +1,5 @@
+
+
 # HydroJobSche
 
 **HydroJobSche** (Hydro Job Scheduler) 是一个支持在运行时暂停和恢复 PyTorch 深度学习训练任务的轻量级调度框架。通过在 operator 级别插入钩子（hooks），实现细粒度的训练控制，适用于 GPU 资源的抢占式调度场景。
@@ -198,6 +200,7 @@ model = od_execution_wrapper(model)
 |------|------|
 | `__call__(*args, **kwargs)` | 调用模型前向传播（与原模型用法相同） |
 | `forward(*args, **kwargs)` | 显式调用前向传播 |
+| `backward(loss)` | 对损失执行反向传播，并触发 `post_iter()` 钩子 |
 | `pause()` | 暂停训练执行 |
 | `resume()` | 恢复训练执行 |
 | `train()` | 设置模型为训练模式 |
